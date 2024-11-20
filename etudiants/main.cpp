@@ -13,6 +13,9 @@ public:
 		out << "Cours: code:  " << code << " Credits: " << credits << endl;
 		return out;
 	}
+	void setCredit(int c) {
+		credits = c;
+	}
 };
 ostream& operator<<(ostream& o, const Cours& cours) {
 	cours.toOstream(o);
@@ -22,13 +25,13 @@ class Etudiant {
 private:
 	string matricule;
 	short age;
-	vector<Cours> cours;
+	vector<const Cours*> cours;
 	friend ostream& operator<<(ostream& o, const Etudiant& etudiant);
 public:
 	Etudiant(string matricule, short age=18) :matricule(matricule), age(age) {}
 
 	void inscrire(const Cours& cours) {
-		this->cours.push_back(cours);
+		this->cours.push_back(&cours);
 	}
 
 };
@@ -36,7 +39,7 @@ ostream& operator<<(ostream& o, const Etudiant& etudiant) {
 	o << "Etudiant matricule : " << etudiant.matricule << " Age : " << etudiant.age << endl;
 	o << "Ses cours :" << endl;
 	for (auto c : etudiant.cours) {
-		cout << c << endl;
+		cout << *c << endl;
 	}
 	return o;
 }
@@ -49,7 +52,8 @@ int main() {
 	etudiant1.inscrire(cours2);
 	cout << etudiant1 << endl;
 	cout << etudiant2 << endl;
-
+	cours2.setCredit(4);
+	cout << etudiant1 << endl;
 
 
 
