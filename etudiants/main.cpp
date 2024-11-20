@@ -15,10 +15,13 @@ class Etudiant {
 private:
 	string matricule;
 	short age;
-
+	vector<Cours> cours;
 public:
 	Etudiant(string matricule, short age=18) :matricule(matricule), age(age) {}
 
+	void inscrire(const Cours& cours) {
+		this->cours.push_back(cours);
+	}
 
 };
 
